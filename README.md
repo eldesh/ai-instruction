@@ -12,6 +12,8 @@ ln -s /path/to/repo/ai-instruction.git/INSTRUCTIONS.md ~/.codex/AGENTS.md
 
 ### Windows版ChatGPTアプリ
 
+#### AGENTS.md
+
 Windows版ChatGPTアプリのCodexでは、「個人設定 > パーソナライズ > Codexの指示」の個人用指示として次のファイルが使用されます。
 
 ```text
@@ -31,10 +33,19 @@ mklink "%USERPROFILE%\.codex\AGENTS.md" "C:\path\to\ai-instruction.git\INSTRUCTI
 
 ```bat
 mkdir "%USERPROFILE%\.codex"
-mklink "%USERPROFILE%\.codex\AGENTS.md" "\\wsl.localhost\Ubuntu-22.04\path\to\repo\ai-instruction.git\INSTRUCTIONS.md"
+mklink "%USERPROFILE%\.codex\AGENTS.md" "\\wsl.localhost\Ubuntu\path\to\repo\ai-instruction.git\INSTRUCTIONS.md"
 ```
 
 Codexが個人用の `AGENTS.md` を読み込む方法については、[Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance) を参照してください。
+
+#### Skills
+
+スキルを設定するには `.agents/skills` にシンボリックリンクを作成します。
+
+```bat
+mkdir "%USERPROFILE%\.agents"
+mklink /D "%USERPROFILE%\.agents\skills" "\\wsl.localhost\Ubuntu\path\to\repo\ai-instruction.git\skills"
+```
 
 ## Claude Code
 
