@@ -1,0 +1,4 @@
+interface:
+  display_name: "ソフトウェアプロジェクトのレビュー"
+  short_description: "ソフトウェアプロジェクトに含まれるコード、設定をレビューするための規範"
+  default_prompt: "Use $code-review to review this project."
